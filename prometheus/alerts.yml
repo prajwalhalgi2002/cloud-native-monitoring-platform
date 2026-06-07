@@ -1,0 +1,21 @@
+groups:
+
+- name: monitoring-alerts
+
+  rules:
+
+  - alert: FlaskApplicationDown
+
+    expr: up == 0
+
+    for: 30s
+
+    labels:
+
+      severity: critical
+
+    annotations:
+
+      summary: Flask application is down
+
+      description: Flask application is unreachable.
